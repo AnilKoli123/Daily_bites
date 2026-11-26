@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}My orders – Healthy Bites{% endblock %}{% block body %}<section class="wrap"><h1>My orders</h1>
+{% for o in orders %}{% include "order_card.html" %}{% else %}<div class="box">No orders on this device yet. <a class="btn sm" href="/shop">Start shopping</a> or <a href="/track">track an order with its ID</a>.</div>{% endfor %}</section>{% endblock %}

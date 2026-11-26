@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<section class="wrap">{% include "admin_nav.html" %}<h1>Customers</h1>
+<table><tr><th>Name</th><th>Mobile</th><th>City</th><th>Orders</th><th>Total ordered</th></tr>{% for m,n,c,t,city in rows %}<tr><td>{{ n }}</td><td>{{ m }}</td><td>{{ city }}</td><td>{{ c }}</td><td>₹{{ t }}</td></tr>{% else %}<tr><td colspan="5">No customers yet.</td></tr>{% endfor %}</table>
+<h2>Newsletter subscribers ({{ subs|length }})</h2><ul>{% for s in subs %}<li>{{ s.email }}</li>{% endfor %}</ul></section>{% endblock %}

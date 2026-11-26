@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<section class="wrap">{% include "admin_nav.html" %}<h1>Product analytics</h1>
+<form class="row">From <input type="date" name="from" value="{{ request.args.get('from','') }}"> To <input type="date" name="to" value="{{ request.args.get('to','') }}"><button class="btn sm">Apply</button><a class="btn sm ghost" href="?csv=1&from={{ request.args.get('from','') }}&to={{ request.args.get('to','') }}">Export CSV</a><a class="btn sm ghost" href="?xlsx=1">Export Excel</a></form>
+<p><small>Quantities exclude cancelled orders. Revenue counts only orders marked Paid.</small></p>
+<table><tr><th>Product</th><th>Today</th><th>Month</th><th>Year</th><th>Lifetime qty</th><th>Paid revenue</th>{% if custom %}<th>Range qty</th><th>Range revenue</th>{% endif %}</tr>
+{% for p,a,b,c,d,e in rows %}<tr><td>{{ p.name }}</td><td>{{ a }}</td><td>{{ b }}</td><td>{{ c }}</td><td>{{ d[0] }}</td><td>₹{{ d[1] }}</td>{% if custom %}<td>{{ e[0] }}</td><td>₹{{ e[1] }}</td>{% endif %}</tr>{% endfor %}</table></section>{% endblock %}

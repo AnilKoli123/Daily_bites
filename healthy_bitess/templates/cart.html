@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Your cart – Healthy Bites{% endblock %}{% block body %}<section class="wrap"><h1>Your cart</h1>
+{% if not items %}<div class="box">Your cart is empty. <a class="btn" href="/shop">Continue shopping</a></div>{% else %}
+<table>{% for p,q,t in items %}<tr><td>{{ p.name }}</td><td>₹{{ p.price }}</td><td><form method="post" action="/cart/update" class="row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="pid" value="{{ p.id }}">
+<button name="qty" value="{{ q-1 }}" class="btn sm ghost">−</button> {{ q }} <button name="qty" value="{{ q+1 }}" class="btn sm ghost">+</button> <button name="qty" value="0" class="btn sm ghost">Remove</button></form></td><td>₹{{ t }}</td></tr>{% endfor %}</table>
+<p>Subtotal: ₹{{ sub }}<br>Delivery: {{ '₹%d'|format(dl) if dl else 'Free' }}<br><b>Total: ₹{{ total }}</b></p>
+<a class="btn ghost" href="/shop">Continue shopping</a> <a class="btn" href="/checkout">Checkout</a>{% endif %}</section>{% endblock %}

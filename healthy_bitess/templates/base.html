@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Daily Bites – Freshness in Every Bite{% endblock %}</title>
+<meta name="description" content="{% block desc %}Fresh dosa and idli batter, banana wafers, makhana, sev, chakli and traditional sweets from Healthy Bites.{% endblock %}">
+<meta property="og:title" content="Daily Bites"><link rel="canonical" href="{{ request.base_url }}">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><script>document.documentElement.className='js'</script>{% block head %}{% endblock %}</head><body>
+<header><a class="brand" href="/">Daily Bites</a><input type="checkbox" id="mn"><label for="mn" class="burger">☰</label>
+<nav><a href="/">Home</a><a href="/shop">Shop</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/my-orders">My orders</a><a href="/track">Track order</a>
+<form action="/shop"><input name="q" placeholder="Search products" aria-label="Search"></form><a class="cartlink" href="/cart">Cart <b id="cc">{{ cart_count }}</b></a></nav></header>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+<main>{% block body %}{% endblock %}</main>
+<footer><div><b>Daily Bites</b><br>Freshness in Every Bite.<br>{{ ADDR }}</div><div><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{% if INSTA %}<a href="{{ INSTA }}" target="_blank" rel="noopener">Instagram</a>{% endif %}<br>{{ PHONE }}</div>
+<form method="post" action="/subscribe" class="row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="email" name="email" placeholder="Email for updates" required><button class="btn sm gold">Subscribe</button></form></footer>
+{% if WA %}<a class="wa" href="https://wa.me/{{ WA }}" target="_blank" rel="noopener">WhatsApp us</a>{% endif %}<script src="{{ url_for('static', filename='main.js') }}"></script></body></html>

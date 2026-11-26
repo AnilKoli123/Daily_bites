@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<section class="wrap">{% include "admin_nav.html" %}<h1>Reviews</h1>
+{% for r in reviews %}<form method="post" class="box"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}"><b>{{ r.name }}</b> {{ '★'*r.rating }} <small>{{ 'Approved' if r.approved else ('Pending' if r.approved is none else 'Rejected') }}</small><p>{{ r.text }}</p>
+<button name="action" value="approve" class="btn sm">Approve</button> <button name="action" value="reject" class="btn sm ghost">Reject</button> <button name="action" value="delete" class="btn sm ghost">Delete</button></form>{% else %}<p>No reviews yet.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<section class="wrap">{% include "admin_nav.html" %}<h1>Products</h1>
+{% for p in products + [None] %}<form method="post" enctype="multipart/form-data" class="box form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if p %}<input type="hidden" name="id" value="{{ p.id }}"><img src="{{ pimg(p) }}" alt="" style="width:90px;border-radius:10px">{% else %}<b>Add new product</b>{% endif %}
+<input name="name" required value="{{ p.name if p }}" placeholder="Name"><textarea name="description" required placeholder="Description">{{ p.description if p }}</textarea><label>Product image<input type="file" name="image" accept="image/*"></label>
+<div class="row"><input name="price" type="number" min="0" required value="{{ p.price if p }}" placeholder="Price ₹"><input name="stock" type="number" min="0" required value="{{ p.stock if p else 100 }}">
+<select name="category_id">{% for k in categories %}<option value="{{ k.id }}" {{ 'selected' if p and p.category_id==k.id }}>{{ k.name }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="available" {{ 'checked' if not p or p.available }}> Available</label><label><input type="checkbox" name="featured" {{ 'checked' if p and p.featured }}> Featured</label><button class="btn sm">Save</button>
+{% if p %}<button class="btn sm ghost" formaction="/admin/product/{{ p.id }}/delete" onclick="return confirm('Delete this product?')">Delete</button>{% endif %}</div></form>{% endfor %}</section>{% endblock %}

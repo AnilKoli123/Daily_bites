@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Checkout – Healthy Bites{% endblock %}{% block body %}<section class="wrap"><h1>Checkout</h1>
+<form method="post" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="token" value="{{ token }}">
+<label>Full name<input name="name" required value="{{ f.name }}"></label><label>Mobile number<input name="mobile" required pattern="[0-9]{10}" value="{{ f.mobile }}"></label>
+<label>Email (optional)<input type="email" name="email" value="{{ f.email }}"></label><label>Full delivery address<textarea name="address" required>{{ f.address }}</textarea></label>
+<label>City<input name="city" required value="{{ f.city }}"></label><label>PIN code<input name="pin" required pattern="[0-9]{6}" value="{{ f.pin }}"></label>
+<label>Order notes<textarea name="notes">{{ f.notes }}</textarea></label>
+<fieldset><label><input type="radio" name="payment" value="COD" checked> Cash on delivery</label><label><input type="radio" name="payment" value="UPI"> UPI</label>
+<p>UPI ID: <b>{{ UPI or 'not configured' }}</b>. Pay ₹{{ total }}, then enter the reference number. Your order stays “payment pending” until we verify it.</p>
+{% if QR %}<img src="{{ url_for('static', filename='uploads/'+QR) }}" alt="UPI QR code" style="max-width:220px;border-radius:12px">{% endif %}<label>UPI reference number<input name="upi_ref" value="{{ f.upi_ref }}"></label></fieldset>
+<p>Subtotal ₹{{ sub }} · Delivery {{ '₹%d'|format(dl) if dl else 'Free' }} · <b>Total ₹{{ total }}</b></p><button class="btn">Place order</button></form></section>{% endblock %}

@@ -1,0 +1,3 @@
+<article class="card reveal" style="--d:{{ (p.id % 8) * 0.06 }}s"><a href="{{ url_for('product', i=p.id) }}"><img loading="lazy" src="{{ pimg(p) }}" alt="{{ p.name }}"></a>
+<div class="cb"><small>{{ p.category.name }}</small><h3><a href="{{ url_for('product', i=p.id) }}">{{ p.name }}</a></h3>
+<div class="row"><b>₹{{ p.price }}</b>{% if p.stock > 0 %}<form method="post" action="/cart/add"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="pid" value="{{ p.id }}"><button class="btn sm">Add to cart</button></form>{% else %}<span>Out of stock</span>{% endif %}</div></div></article>

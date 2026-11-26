@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<section class="wrap">{% include "admin_nav.html" %}<h1>Categories</h1>
+{% for c in categories %}<form method="post" class="box row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ c.id }}"><input name="name" value="{{ c.name }}"><span>{{ counts[c.id] }} products</span>
+<button name="action" value="rename" class="btn sm">Rename</button><button name="action" value="delete" class="btn sm ghost">Delete</button></form>{% endfor %}
+<form method="post" class="box row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="name" placeholder="New category" required><button name="action" value="add" class="btn sm">Add category</button></form></section>{% endblock %}

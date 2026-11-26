@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<section class="wrap">{% include "admin_nav.html" %}<h1>Website settings</h1>
+<form method="post" enctype="multipart/form-data" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>UPI ID<input name="upi_id" value="{{ c('upi_id') }}"></label><label>UPI QR code (PNG/JPG/WEBP, max 4 MB)<input type="file" name="upi_qr" accept="image/*"></label>
+<label>WhatsApp number (with country code, e.g. 919876543210)<input name="whatsapp" value="{{ c('whatsapp') }}"></label><label>Phone<input name="phone" value="{{ c('phone') }}"></label>
+<label>Shop address<textarea name="address">{{ c('address') }}</textarea></label><label>Instagram URL<input name="instagram" value="{{ c('instagram') }}"></label>
+<label>Free delivery above ₹<input type="number" name="free_above" value="{{ c('free_above','500') }}"></label><label>Delivery charge ₹<input type="number" name="charge" value="{{ c('charge','40') }}"></label><button class="btn">Save settings</button></form></section>{% endblock %}
