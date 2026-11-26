@@ -12,6 +12,8 @@ import click
 
 app = Flask(__name__)
 db_url = os.environ.get("DATABASE_URL", "sqlite:///healthy_bites.db").replace("postgres://", "postgresql://", 1)
+if db_url.startswith("postgres"):
+    db_url = "postgresql+psycopg2://" + db_url.split("://", 1)[1]
 app.config.update(SECRET_KEY=os.environ.get("SECRET_KEY", secrets.token_hex(16)), SQLALCHEMY_DATABASE_URI=db_url,
     SESSION_COOKIE_HTTPONLY=True, PERMANENT_SESSION_LIFETIME=timedelta(days=90), MAX_CONTENT_LENGTH=4*1024*1024,
     UPLOAD_FOLDER=os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "uploads"), SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=bool(os.environ.get("DATABASE_URL")))
