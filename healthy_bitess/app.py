@@ -269,7 +269,7 @@ def admin():
     for k in range(13, -1, -1):
         a = d - __import__("datetime").timedelta(days=k); b = a + __import__("datetime").timedelta(days=1)
         daily.append([(a.replace(tzinfo=UTC).astimezone(IST)).strftime("%d %b"), agg(a, b)[1]])
- now = datetime.now(IST); ms = lambda yr, mo: datetime(yr, mo, 1, tzinfo=IST).astimezone(UTC).replace(tzinfo=None); months = []
+    now = datetime.now(IST); ms = lambda yr, mo: datetime(yr, mo, 1, tzinfo=IST).astimezone(UTC).replace(tzinfo=None); months = []
     for k in range(11, -1, -1):
         yy, mm = now.year, now.month - k
         while mm <= 0: mm += 12; yy -= 1
