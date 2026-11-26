@@ -269,12 +269,12 @@ def admin():
     for k in range(13, -1, -1):
         a = d - __import__("datetime").timedelta(days=k); b = a + __import__("datetime").timedelta(days=1)
         daily.append([(a.replace(tzinfo=UTC).astimezone(IST)).strftime("%d %b"), agg(a, b)[1]])
-    now = datetime.now(IST); ms = lambda y, m: datetime(y, m, 1, tzinfo=IST).astimezone(UTC).replace(tzinfo=None); months = []
+ now = datetime.now(IST); ms = lambda yr, mo: datetime(yr, mo, 1, tzinfo=IST).astimezone(UTC).replace(tzinfo=None); months = []
     for k in range(11, -1, -1):
-        y, m = now.year, now.month - k
-        while m <= 0: m += 12; y -= 1
-        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1); months.append([datetime(y, m, 1).strftime("%b %y"), agg(ms(y, m), ms(ny, nm))[1]])
-    years = [[str(y), agg(ms(y, 1), ms(y + 1, 1))[1]] for y in range(now.year - 2, now.year + 1)]
+        yy, mm = now.year, now.month - k
+        while mm <= 0: mm += 12; yy -= 1
+        ny, nm = (yy + 1, 1) if mm == 12 else (yy, mm + 1); months.append([datetime(yy, mm, 1).strftime("%b %y"), agg(ms(yy, mm), ms(ny, nm))[1]])
+    years = [[str(yr), agg(ms(yr, 1), ms(yr + 1, 1))[1]] for yr in range(now.year - 2, now.year + 1)]
     return render_template("admin.html", months=months, years=years, allp=[(db.session.get(Product, i).name, v[0]) for i, v in al.items()], orders=oq.order_by(Order.id.desc()).limit(100).all(), q=q, st=st, today=agg(d), month=agg(m), year=agg(y), pend=pend,
         customers=db.session.query(func.count(func.distinct(Order.mobile))).scalar(), nprod=Product.query.count(),
         low=Product.query.filter(Product.stock <= 10).all(), sc=sc, daily=daily, top=[(db.session.get(Product, i).name, v[0]) for i, v in top])
